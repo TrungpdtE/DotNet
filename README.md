@@ -260,3 +260,76 @@ Flow request:
 
 > appsetting.cs là nơi dùng để cấu hình như connection string, logging. Trong project này, connection string trỏ tới SQLite file products.db
 
+# .csproj
+> ProductApi_Cx.csproj
+
+Dùng để làm gì? 
++ FIle cấu hình project .NET
++ Khai báo target framework: net10.0
++ Bật nullable reference type
++ Khai báo package: 
+    + Microsoft.EntityFramworkCore.sqlite
+    + Swashbuckle.AspNetCore
+
+Flow request:
++ Không nằm trong request runtime
++ nó quyết định project build bằng SDK và dùng package nào
+
+> Có thể nói: .csproj giống file cấu hình project, khai báo framework và thư viện. Project này dùng package EF COre SQLite để làm database và swashbuckle để có Swagger UI.
+
+
+----
+# Tìm hiểu về request
+
+> GET /api/products
+
+1. Tại đây, client gửi gì? 
+
+-> Gửi hhtp get tới: GET /api/products
+
+Không cần body
+
+2. Controller sẽ nhận gì?
++ Nhận mothod  GetAll() trong ProductController
++ Gọi:
+```bash
+await _productService.GetAllAsync();
+```
+
+3. Service xử lý gì?
++ Gọi repository lấy tất cả product.
++ Map List<Product> sang List<ProductResponseDto>
+
+4. Repository làm gì với databse?
+Dùng:
+```bash
+_dbContext.Products
+    .AsNoTracking()
+    .OrderBy(product => product.Id)
+    .ToListAsync();
+```
++ AsNoTracking() dùng cho query chỉ đọc, không cần EF core theo dõi thay đổi.
++ OrderBy(product => product.Id) sắp xếp theo Id.
+
+5. API trả về gì?
++ 200 OK
++ Body dạng:
+{
+    "success": true,
+    "message": "success",
+    "data": [
+    { 
+        "id":1,
+        "price":300,
+        "stock":10,
+        "created_at": "2026-07-07T00:00:00Z",
+        "updated_at": null
+    } 
+    ]
+}
+
+status thường gặp:
++ 200 OK : lấy danh sách thành công
++ 500 Internal Server Error: lỗi không mong muốn
+
+> Với GET /api/products, controller gọi service, service gọi repository lấy danh sách từ database, sau đó map entity sang response DTO và trả 200 OK.
