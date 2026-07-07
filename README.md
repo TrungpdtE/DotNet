@@ -117,3 +117,19 @@ Entity -> Service -> DTO -> Controller -> ClientJson
 
 > DTO giúp tách dữ liệu api với enitty database. Ví dụ khi tạo 1 product, client chỉ cần gửi name, price, stock không cần gửi đi id, datetime(Created_at,...). Khi trả response, ta dùng ProductResponse để kiểm soát dữ liệu trả ra ngoài, tránh gửi các thông tin ẩn quan trọng.
 
+# Models
+
+> Models/Product.cs
+
+Dùng để làm gì?
++ Product là 1 enity chính của hệ thống
++ Entity này được EF core map thành table trong database
++ các property Id, Name, Price, Stock, CreatedAt, UpdatedAt tương ứng với các column.
+
+flow request:
+```bash
+Service -> Product entity -> Repository -> DbContext -> Database
+```
+
+> Product này là 1 database entity. Ta không dùng thẳng entity này làm reuquest body, mà cần phải dùng DTO để tránh lộ cấu trúc database và dễ validate dữ liệu data.
+
