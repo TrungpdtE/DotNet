@@ -92,3 +92,28 @@ Client -> Middleware -> Controller -> Service
 > Controller là lớp tiếp xúc trực tiếp với HTTP. Trong project này ProductController nhận request CRUD product, gọi IProductService, sau đó trả status code và dữ liệu theo format ApiResponse<T>. Tại đây ta không viết logic database trực tiếp trong controller.
 
 
+# DTO
+
+Tại đây ta sẽ khởi tạo 3 file:
+
+> DTOs/CreateProductDto.cs (1)
+
+> DTOs/UpdateProductDto.cs (2)
+
+> DTOs/ProductResponseDto.cs (3)
+
+Mục đích:
++ DTO (Data Transfer Object) là object dùng để truyền dữ liệu qua API
++ (1) dữ liệu client gửi đi khi tạo sản phẩm
++ (2) dữ liệu client gửi khi cập nhật sản phẩm
++ (3) dữ liệu api trả về cho client
+
+Flow request:
+```bash
+Client Json -> DTO -> Controller -> Service -> Entity
+
+Entity -> Service -> DTO -> Controller -> ClientJson
+```
+
+> DTO giúp tách dữ liệu api với enitty database. Ví dụ khi tạo 1 product, client chỉ cần gửi name, price, stock không cần gửi đi id, datetime(Created_at,...). Khi trả response, ta dùng ProductResponse để kiểm soát dữ liệu trả ra ngoài, tránh gửi các thông tin ẩn quan trọng.
+
