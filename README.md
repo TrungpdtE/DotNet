@@ -150,6 +150,7 @@ flow request:
 # Repository
 
 > Repositories/IProductRepository.cs
+
 > Repositories/ProductRepository.cs
 
 Dùng để làm gì?
@@ -162,3 +163,8 @@ Service -> Repository -> DbContext
 ```
 > Repository chịu trách nhiệm thao tác database. Service không cần biết chi tiết EF Core query như thế nào, chỉ gọi qua interface IProductRepository.
 
+# Service
+
+> Services/IproductService.cs
+
+> Services/ProductService.cs
