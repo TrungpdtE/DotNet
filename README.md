@@ -168,3 +168,20 @@ Service -> Repository -> DbContext
 > Services/IproductService.cs
 
 > Services/ProductService.cs
+
+Dùng để làm gì?
+- Chứa logic nghiệp vụ
+- Kiểm tra tên sản phẩm có bị trùng không?
+- Trim tên sản phẩm
+- MAP DTO sang entity và entity sang ressponse DTO
+- Gọi repository để lưu hoặc đọc dữ liệu.
+
+flow request: 
+```bash
+Controller -> Serivce -> Repository
+```
+
+> Tóm lại, Service là nơi xử lý nghiệp vụ. Ví dụ như là khi ta tạo product, service kiểm tra tên có trùng không, tạo entity Product, gọi repository lưu database, rồi map kết quả sang ProductResponseDto.
+
+
+
