@@ -147,3 +147,18 @@ flow request:
 
 > Tóm lại: AppDbContext là cầu nối giữa code C# và database. Repository dùng AppDbContext.Products để query, thêm sửa xoá product.
 
+# Repository
+
+> Repositories/IProductRepository.cs
+> Repositories/ProductRepository.cs
+
+Dùng để làm gì?
++ Chứa code truy cập database
++ VD: GetAllAsync, GetByIdAsync, CreateAsync, UpdateAsync, DeleteAsync, ExistByNameAsync.
+
+flow request:
+```bash
+Service -> Repository -> DbContext
+```
+> Repository chịu trách nhiệm thao tác database. Service không cần biết chi tiết EF Core query như thế nào, chỉ gọi qua interface IProductRepository.
+
