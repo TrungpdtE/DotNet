@@ -201,4 +201,22 @@ Client -> ExceptionMiddleware -> Controller -> Service -> Repository
 
 > Middleware chạy trước controller và có thể bao quanh toàn bộ request. Ta dùng ExceptionMiddleware để bất lỗi tập trung, tránh mỗi controller phải try-catch lặp lại.
 
+# Helper
 
+> Helpers/ApiResponse.cs
+
+Dùng để làm gì nhỉ?
++ Nó giúp tạo format response chung:
+```bash
+{
+    "success:": true,
+    "message":"Success",
+    "data": {}
+}
+```
+
+Nằm ở đâu trong flow?
++ Controller dùng để trả response thành công
++ Midlleware dùng để trả response lỗi
+
+> ApiResponse<T> giúp API trả dữ liệu thống nhất, dễ đọc ở frontend và dễ debug.
