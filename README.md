@@ -242,4 +242,21 @@ FLow request:
 > Program.cs là file khởi động của ASP.NET Core. Đăng ký dependency injection ở đây, cấu hình EF Core SQLite, Swagger, middleware, và map controller endpoints.
 
 
+# appsetting.json
+
+> appsetting.json
+
+Dùng để làm gì? 
++ Lưu cấu hình app
++ Trong prohject này có connection string
+
+```bash
+"DefaultConnection: "Data Source = products.db"
+```
+
+Flow request:
++ Không trực tiếp xử lý requets
++ Được Program.cs đọc để cấu hình database
+
+> appsetting.cs là nơi dùng để cấu hình như connection string, logging. Trong project này, connection string trỏ tới SQLite file products.db
 
