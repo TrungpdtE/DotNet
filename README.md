@@ -133,3 +133,17 @@ Service -> Product entity -> Repository -> DbContext -> Database
 
 > Product này là 1 database entity. Ta không dùng thẳng entity này làm reuquest body, mà cần phải dùng DTO để tránh lộ cấu trúc database và dễ validate dữ liệu data.
 
+# Data/AppDbContext
+
+> Data/AppDbContext.cs
+
+Dùng để làm gì?
++ AppDbContext là 1 lớp đại diện cho database trong EF core
++ Có DbSet<Product> Products, tương ứng với bảng products
++ Cấu hình entity như primary key, độ dài Name, kiểu dữ liệu Price.
+
+flow request:
+> Repository -> AppDbContext -> SQLite
+
+> Tóm lại: AppDbContext là cầu nối giữa code C# và database. Repository dùng AppDbContext.Products để query, thêm sửa xoá product.
+
