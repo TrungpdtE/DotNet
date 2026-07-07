@@ -184,4 +184,21 @@ Controller -> Serivce -> Repository
 > Tóm lại, Service là nơi xử lý nghiệp vụ. Ví dụ như là khi ta tạo product, service kiểm tra tên có trùng không, tạo entity Product, gọi repository lưu database, rồi map kết quả sang ProductResponseDto.
 
 
+# Midlleware
+
+> Middleware/ExceptionMidlleware.cs
+
+Dùng để làm gì?
++ Bắt exception phát sinh trong pipeline.
++ Nếu lỗi là InvalidOperationExceptipn -> trả 400 Bad Request.
++ Nếu lỗi khác, log lỗi và trả 500 Internal Server Error
++ Trả response lỗi format ApiResponse<object>
+
+Flow request:
+```bash
+Client -> ExceptionMiddleware -> Controller -> Service -> Repository
+```
+
+> Middleware chạy trước controller và có thể bao quanh toàn bộ request. Ta dùng ExceptionMiddleware để bất lỗi tập trung, tránh mỗi controller phải try-catch lặp lại.
+
 
