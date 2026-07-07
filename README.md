@@ -42,6 +42,53 @@ Project này sẽ thoả mãn các vấn đề sau:
 
 > Tóm tắt: đây là 1 project ProductAPI bằng ASP.NET Core web api. Project hỗ trợ CRUD sản phẩm, dùng DTO để nhận và trả dữ liệu, Dùng Entity Framework (EF) với SQLite để lưu database, tách controller - service - repository để mỗi lớp có trách nhiệm rõ ràng, và có middleware bắt lỗi tập trung.
 
+Flow tổng quát:
 
+```bash
+Client 
+    -> ExceptionMiddleware
+    -> ProductController
+    -> ProductService 
+    -> ProductRepository
+    -> AppDbContext
+    -> SQLite database
+```
+
+> Client sẽ gửi HTTP request. Middleware bao quanh request này để bắt lỗi. Controller nhận request và trả HTTP response. Service sẽ xử lí bussines logic (logic nghiệp vụ). Repository làm việc với database. DbContext đại diện kết nối và mapping database. Database là nơi lưu dữ liệu thật.
+
+# Controllers
+> Controllers/ProductController.cs
+
+Mục đích:
++ Nhận http request từ client
++ Định nghĩa route như GET /api/products, POST /api/products
++ Gọi service để xử lý.
++ Trả về HTTP response như : 200 OK, 201 CREATED, 404 NOT FOUND
+
+Đầu tiên route là gì?
++ nó là "đường dẫn", "tuyến đường" -> "1 nguyên tắc ánh xạ URL"
+```bash
+# FastApi
+@app.get("/products")
+def get_product():
+    pass
+```
+ví dụ trong fastapi ta có như này, thì ta có thể thấy:
+> ROUTE = HTTP method + URL path + Hàm xử lí
++ app là 1 decoration
++ /products là đường dẫn URL
++ get_product() là 1 hàm xử lý 
+
+Có thể nói: 
++ "tạo 1 route để lấy danh sách sản phẩm"
++ "định nghĩa đường dẫn api là products"
++ "định tuyến cái request này đến hàm xử lý"
+
+Flow request:
+```bash
+Client -> Middleware -> Controller -> Service
+```
+
+> Controller là lớp tiếp xúc trực tiếp với HTTP. Trong project này ProductController nhận request CRUD product, gọi IProductService, sau đó trả status code và dữ liệu theo format ApiResponse<T>. Tại đây ta không viết logic database trực tiếp trong controller.
 
 
