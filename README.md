@@ -220,3 +220,26 @@ Nằm ở đâu trong flow?
 + Midlleware dùng để trả response lỗi
 
 > ApiResponse<T> giúp API trả dữ liệu thống nhất, dễ đọc ở frontend và dễ debug.
+
+# Program.cs
+
+> Program.cs
+
+Dùng để làm gì? 
++ Đây là file chương trình chính
++ Cấu hình service container
++ Đăng ký controller, swagger, dbContext, repository, service.
++ Build app
++ Tạo database nếu chưa có bằng EnsureCreated()
++ Cấu hình middleware pipeline
++ Map controller route
++ chạy app
+
+FLow request:
++ Program.cs là nơi đựng ứng dụng trước khi requets chạy
++ Các dòng như app.UseMiddleware<ExceptionMidlleware()> và app.MapControllers() quyết định requets đi qua đâu.
+
+> Program.cs là file khởi động của ASP.NET Core. Đăng ký dependency injection ở đây, cấu hình EF Core SQLite, Swagger, middleware, và map controller endpoints.
+
+
+
